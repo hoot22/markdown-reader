@@ -10,7 +10,7 @@
 
 # 第三方插件：由上游仓库安装，见 README
 addons/
-
+dockit_generated/
 # Daedalus 运行时 / 终端缓存
 .daedalus/
 .daedalus-terminal/

@@ -1,7 +1,6 @@
 extends Control
 
 const TextCodec: GDScript = preload("res://text_codec.gd")
-const MarkdownImagePaths: GDScript = preload("res://markdown_image_paths.gd")
 const MAX_BYTES: int = 8 * 1024 * 1024
 const MARKDOWN_EXTENSIONS: Array[String] = ["md", "markdown"]
 
@@ -35,21 +34,20 @@ func _on_loadfilebutton_pressed() -> void:
 
 func _on_file_selected(path: String) -> void:
 	var file: FileAccess = FileAccess.open(path, FileAccess.READ)
+	var open_error: Node = preload("res://open_error.tscn").instantiate()
 	if file == null:
 		Content.open_file_error = str(FileAccess.get_open_error())
-		var open_error: Node = preload("res://open_error.tscn").instantiate()
 		add_child(open_error)
 		return
 	var file_size: int = file.get_length()
 	if file_size >= MAX_BYTES:
 		file.close()
-		OS.alert(tr("ALERT_FILE_TOO_LARGE_MSG"), tr("ALERT_FILE_TOO_LARGE_TITLE"))
+		add_child(open_error)
 		return
 	var content: String = TextCodec.decode(file.get_buffer(file_size))
 	file.close()
-	# 相对路径的图片按 .md 所在目录补成绝对路径
-	var base_dir: String = path.replace("\\", "/").get_base_dir()
-	Content.markdown_content = MarkdownImagePaths.rewrite(content, base_dir)
+	Content.markdown_content = content
+	Content.markdown_path = path
 	get_tree().change_scene_to_file("res://read.tscn")
 
 

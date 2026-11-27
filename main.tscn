@@ -62,7 +62,7 @@ title = "Open a File"
 ok_button_text = "UI_open"
 file_mode = 0
 access = 2
-filters = PackedStringArray("*.md", "*.txt")
+filters = PackedStringArray("*.md")
 use_native_dialog = true
 
 [connection signal="pressed" from="Panel/VBoxContainer/loadfilebutton" to="." method="_on_loadfilebutton_pressed"]
