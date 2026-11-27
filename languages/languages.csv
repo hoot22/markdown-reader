@@ -9,3 +9,7 @@ ALERT_FILE_TOO_LARGE_MSG,"File size exceeds 8MB limit, cannot load.",文件大�
 ALERT_FILE_TOO_LARGE_TITLE,File Too Large,文件过大
 ALERT_WRONG_FORMAT_MSG,Please drop a .md or .markdown file.,请拖入 .md 或 .markdown 格式的文件。
 ALERT_WRONG_FORMAT_TITLE,Unsupported Format,格式不支持
+RELOAD,Reload,重载
+ALERT_FILE_NOT_FOUND,File not found or has been moved,文件不存在或已被移动
+ALERT_FILE_NO_PERMISSION,No permission to read the file,没有读取该文件的权限
+ALERT_FILE_OPEN_FAILED,Failed to open the file,打开文件失败

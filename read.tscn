@@ -4,6 +4,7 @@
 [ext_resource type="Theme" uid="uid://7q5uo74a5uj0" path="res://assets/panel.tres" id="2_jy06v"]
 [ext_resource type="Theme" uid="uid://gehy1u476px6" path="res://assets/label.tres" id="2_vhvs7"]
 [ext_resource type="Theme" uid="uid://cx44hebjla23k" path="res://assets/button.tres" id="3_b6fi6"]
+[ext_resource type="Texture2D" uid="uid://cdxk1ewjh8cp1" path="res://assets/reload.svg" id="4_ugbt2"]
 
 [node name="Control" type="Control" unique_id=1119131543]
 layout_mode = 3
@@ -42,6 +43,14 @@ layout_mode = 2
 layout_mode = 2
 alignment = 2
 
+[node name="Reload" type="Button" parent="Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1574967017]
+unique_name_in_owner = true
+layout_mode = 2
+tooltip_text = "RELOAD"
+tooltip_auto_translate_mode = 1
+theme = ExtResource("3_b6fi6")
+icon = ExtResource("4_ugbt2")
+
 [node name="Button" type="Button" parent="Panel/MarginContainer/VBoxContainer/HBoxContainer" unique_id=1927221709]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(80, 0)
@@ -61,4 +70,5 @@ layout_mode = 2
 size_flags_vertical = 3
 theme = ExtResource("2_vhvs7")
 
+[connection signal="pressed" from="Panel/MarginContainer/VBoxContainer/HBoxContainer/Reload" to="." method="_on_reload_pressed"]
 [connection signal="pressed" from="Panel/MarginContainer/VBoxContainer/HBoxContainer/Button" to="." method="_on_button_pressed"]

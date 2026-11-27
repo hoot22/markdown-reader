@@ -1,8 +1,10 @@
 extends Control
 
-const TextCodec: GDScript = preload("res://text_codec.gd")
-const MAX_BYTES: int = 8 * 1024 * 1024
+const MarkdownLoader: GDScript = preload("res://markdown_loader.gd")
+const OpenErrorScene: PackedScene = preload("res://open_error.tscn")
+
 const MARKDOWN_EXTENSIONS: Array[String] = ["md", "markdown"]
+
 
 func _ready() -> void:
 	%FileDialog.file_selected.connect(_on_file_selected)
@@ -33,20 +35,12 @@ func _on_loadfilebutton_pressed() -> void:
 
 
 func _on_file_selected(path: String) -> void:
-	var file: FileAccess = FileAccess.open(path, FileAccess.READ)
-	var open_error: Node = preload("res://open_error.tscn").instantiate()
-	if file == null:
-		Content.open_file_error = str(FileAccess.get_open_error())
-		add_child(open_error)
+	var result: Dictionary = MarkdownLoader.read_markdown(path)
+	if not bool(result["ok"]):
+		Content.open_file_error = tr(String(result["error_key"]))
+		add_child(OpenErrorScene.instantiate())
 		return
-	var file_size: int = file.get_length()
-	if file_size >= MAX_BYTES:
-		file.close()
-		add_child(open_error)
-		return
-	var content: String = TextCodec.decode(file.get_buffer(file_size))
-	file.close()
-	Content.markdown_content = content
+	Content.markdown_content = String(result["content"])
 	Content.markdown_path = path
 	get_tree().change_scene_to_file("res://read.tscn")
 
