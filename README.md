@@ -1,4 +1,5 @@
 # Markdown Reader
+[English](README-EN.md)
 
 用 Godot 4.7 写的Windows Markdown 阅读器：打开一个 `.md` 文件，就能以渲染后的样式阅读。
 ![Markdown reader read](./docs/read.png)
