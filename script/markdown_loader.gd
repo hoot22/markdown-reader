@@ -2,7 +2,7 @@ extends RefCounted
 
 ## Markdown 文件读取入口：大小上限、编码探测、错误归类。
 
-const TextCodec: GDScript = preload("res://text_codec.gd")
+const TextCodec: GDScript = preload("res://script/text_codec.gd")
 
 const MAX_BYTES: int = 8 * 1024 * 1024
 

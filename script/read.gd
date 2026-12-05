@@ -1,7 +1,7 @@
 extends Control
 
-const MarkdownLoader: GDScript = preload("res://markdown_loader.gd")
-const OpenErrorScene: PackedScene = preload("res://open_error.tscn")
+const MarkdownLoader: GDScript = preload("res://script/markdown_loader.gd")
+const OpenErrorScene: PackedScene = preload("res://scenes/open_error.tscn")
 
 @onready var markdown_label: MarkdownLabel = %MarkdownLabel
 
