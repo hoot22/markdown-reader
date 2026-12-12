@@ -1,6 +1,6 @@
 # Markdown Reader
 
-A Windows Markdown reader written in Godot 4.7: open a `.md` file and read it in rendered form.
+A Windows Markdown reader written in Godot 4.8: open a `.md` file and read it in rendered form.
 ![Markdown reader read](./docs/read.png)
 
 ## Features
@@ -17,7 +17,7 @@ A Windows Markdown reader written in Godot 4.7: open a `.md` file and read it in
 
 | Path                 | Description                                                                                           |
 | -------------------- | ----------------------------------------------------------------------------------------------------- |
-| `project.godot`      | Project configuration: 1920×1080, `canvas_items` stretch, `mobile` renderer                           |
+| `project.godot`      | Project configuration: 1800×1000, `canvas_items` stretch, `mobile` renderer                           |
 | `content.gd`         | Autoload singleton `Content`, temporarily stores the Markdown text to be read                         |
 | `control.gd`         | Main screen logic: open file dialog, read file, switch scenes, quit                                   |
 | `read.gd`            | Reading screen logic: passes `Content.markdown_content` to `MarkdownLabel` for display                |
@@ -65,7 +65,7 @@ Get `addons/StyleBoxFancy/` from [StyleBoxFancy](https://github.com/MellowDye/St
 
 **Step 4: Launch and Self-Check**
 
-Open `project.godot` with Godot 4.7.x, wait for the first import to finish, and confirm:
+Open `project.godot` with Godot 4.8, wait for the first import to finish, and confirm:
 
 - The output panel has no plugin-related errors such as `No Godot GDExtension library found` or `Failed loading resource`
 - When creating a new node, you can search for `MarkdownLabel`, indicating that dockit has been registered

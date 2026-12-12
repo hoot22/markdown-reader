@@ -15,10 +15,9 @@ script = ExtResource("1_8j6e8")
 [node name="ConfirmationDialog" type="ConfirmationDialog" parent="." unique_id=1908465249]
 unique_name_in_owner = true
 oversampling_override = 1.0
-visible = false
 position = Vector2i(0, 36)
 ok_button_text = "UI_confirm"
 cancel_button_text = "UI_cancel"
 
-[connection signal="confirmed" from="ConfirmationDialog" to="." method="_on_button_pressed"]
 [connection signal="canceled" from="ConfirmationDialog" to="." method="_on_button_pressed"]
+[connection signal="confirmed" from="ConfirmationDialog" to="." method="_on_button_pressed"]

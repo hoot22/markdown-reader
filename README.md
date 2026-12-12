@@ -1,7 +1,7 @@
 # Markdown Reader
 [English](README-EN.md)
 
-用 Godot 4.7 写的Windows Markdown 阅读器：打开一个 `.md` 文件，就能以渲染后的样式阅读。
+用 Godot 4.8 写的Windows Markdown 阅读器：打开一个 `.md` 文件，就能以渲染后的样式阅读。
 ![Markdown reader read](./docs/read.png)
 
 ## 功能
@@ -18,7 +18,7 @@
 
 | 路径                 | 说明                                                                                                 |
 | -------------------- | ---------------------------------------------------------------------------------------------------- |
-| `project.godot`      | 项目配置：1920×1080、`canvas_items` 拉伸、`mobile` 渲染器                                           |
+| `project.godot`      | 项目配置：1800×1000、`canvas_items` 拉伸、`mobile` 渲染器                                           |
 | `content.gd`         | 自动加载单例`Content`，暂存待阅读的 Markdown 文本                                                    |
 | `control.gd`         | 主界面逻辑：打开文件对话框、读取文件、切换场景、退出                                                 |
 | `read.gd`            | 阅读界面逻辑：把`Content.markdown_content` 交给 `MarkdownLabel` 显示                                 |
@@ -66,7 +66,7 @@ cd markdown-reader
 
 **第 4 步：启动与自检**
 
-用 Godot 4.7.x 打开 `project.godot`，等首次导入结束后确认：
+用 Godot 4.8 打开 `project.godot`，等首次导入结束后确认：
 
 - 输出面板没有 `No Godot GDExtension library found` 或 `Failed loading resource` 一类插件相关错误
 - 新建节点时能搜到 `MarkdownLabel`，说明 dockit 已注册
