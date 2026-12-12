@@ -2,8 +2,10 @@ extends Control
 
 const MarkdownLoader: GDScript = preload("res://script/markdown_loader.gd")
 const OpenErrorScene: PackedScene = preload("res://scenes/open_error.tscn")
-
 const MARKDOWN_EXTENSIONS: Array[String] = ["md", "markdown"]
+const LAST_OPEN_FILE: String = "user://last_open.txt"
+
+var _last_open_path: String = ""
 
 
 func _ready() -> void:
@@ -12,6 +14,12 @@ func _ready() -> void:
 	var cmdline_path: String = _md_from_cmdline()
 	if not cmdline_path.is_empty():
 		_on_file_selected.call_deferred(cmdline_path)
+	var file: FileAccess = FileAccess.open(LAST_OPEN_FILE, FileAccess.READ)
+	if file != null:
+		_last_open_path = file.get_as_text()
+		file.close()
+	%Button.text = _last_open_path
+	%Button.disabled = _last_open_path.is_empty()
 
 
 func _md_from_cmdline() -> String:
@@ -42,8 +50,17 @@ func _on_file_selected(path: String) -> void:
 		return
 	Content.markdown_content = String(result["content"])
 	Content.markdown_path = path
-	get_tree().change_scene_to_file("res://read.tscn")
+	var file: FileAccess = FileAccess.open(LAST_OPEN_FILE, FileAccess.WRITE)
+	if file != null:
+		file.store_string(path)
+		file.close()
+	get_tree().change_scene_to_file("res://scenes/read.tscn")
 
 
 func _on_quit_button_pressed() -> void:
 	get_tree().quit()
+
+
+func _on_button_pressed() -> void:
+	if not _last_open_path.is_empty():
+		_on_file_selected(_last_open_path)

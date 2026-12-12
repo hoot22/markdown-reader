@@ -25,6 +25,7 @@ theme = ExtResource("2_h2yge")
 theme_type_variation = &"backpanel"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Panel" unique_id=249877131]
+custom_maximum_size = Vector2(300, -1)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -37,6 +38,7 @@ offset_right = 20.0
 offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 9
 
 [node name="Label" type="Label" parent="Panel/VBoxContainer" unique_id=52581834]
 layout_mode = 2
@@ -49,6 +51,18 @@ layout_mode = 2
 theme = ExtResource("3_1bvp3")
 theme_override_font_sizes/font_size = 24
 text = "UI_choose_file"
+
+[node name="Label2" type="Label" parent="Panel/VBoxContainer" unique_id=1111831814]
+layout_mode = 2
+theme = ExtResource("3_lquwl")
+theme_type_variation = &"BodyLabel"
+text = "LAST_OPEN"
+
+[node name="Button" type="Button" parent="Panel/VBoxContainer" unique_id=801140942]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("3_1bvp3")
+autowrap_mode = 3
 
 [node name="quitButton" type="Button" parent="Panel/VBoxContainer" unique_id=1472435275]
 unique_name_in_owner = true
@@ -66,4 +80,5 @@ filters = PackedStringArray("*.md")
 use_native_dialog = true
 
 [connection signal="pressed" from="Panel/VBoxContainer/loadfilebutton" to="." method="_on_loadfilebutton_pressed"]
+[connection signal="pressed" from="Panel/VBoxContainer/Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="Panel/VBoxContainer/quitButton" to="." method="_on_quit_button_pressed"]

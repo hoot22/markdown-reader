@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://mdcgysi6n5jh"]
 
-[ext_resource type="Script" uid="uid://brpeoq0qei844" path="res://open_error.gd" id="1_8j6e8"]
+[ext_resource type="Script" uid="uid://brpeoq0qei844" path="res://script/open_error.gd" id="1_8j6e8"]
 
 [node name="OpenError" type="Control" unique_id=951635328]
 layout_mode = 3
