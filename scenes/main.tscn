@@ -4,6 +4,7 @@
 [ext_resource type="Theme" uid="uid://7q5uo74a5uj0" path="res://assets/panel.tres" id="2_h2yge"]
 [ext_resource type="Theme" uid="uid://cx44hebjla23k" path="res://assets/button.tres" id="3_1bvp3"]
 [ext_resource type="Theme" uid="uid://gehy1u476px6" path="res://assets/label.tres" id="3_lquwl"]
+[ext_resource type="FontVariation" uid="uid://br3dox0ipvwhw" path="res://assets/fonts/MonaSansVF_bold.tres" id="5_tbgi4"]
 
 [node name="Control" type="Control" unique_id=752627814]
 layout_mode = 3
@@ -53,6 +54,7 @@ theme_override_font_sizes/font_size = 24
 text = "UI_choose_file"
 
 [node name="Label2" type="Label" parent="Panel/VBoxContainer" unique_id=1111831814]
+unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("3_lquwl")
 theme_type_variation = &"BodyLabel"
@@ -60,9 +62,49 @@ text = "LAST_OPEN"
 
 [node name="Button" type="Button" parent="Panel/VBoxContainer" unique_id=801140942]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
+mouse_default_cursor_shape = 2
 theme = ExtResource("3_1bvp3")
-autowrap_mode = 3
+
+[node name="Margin" type="MarginContainer" parent="Panel/VBoxContainer/Button" unique_id=512710934]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="Panel/VBoxContainer/Button/Margin" unique_id=512710935]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="NameLabel" type="Label" parent="Panel/VBoxContainer/Button/Margin/VBox" unique_id=512710936]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.117647, 0.117647, 0.12549, 1)
+theme_override_fonts/font = ExtResource("5_tbgi4")
+theme_override_font_sizes/font_size = 18
+text = "README.md"
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="PathLabel" type="Label" parent="Panel/VBoxContainer/Button/Margin/VBox" unique_id=512710937]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.470588, 0.470588, 0.490196, 1)
+theme_override_font_sizes/font_size = 13
+text = "D:/markdown-read"
+clip_text = true
+text_overrun_behavior = 3
 
 [node name="quitButton" type="Button" parent="Panel/VBoxContainer" unique_id=1472435275]
 unique_name_in_owner = true
